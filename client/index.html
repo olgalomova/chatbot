@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEHLIČÍ.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh; /* Занимает всю высоту экрана */
+            overflow: hidden;
+            background-color: #f0f0f0; /* Проверочный цвет фона */
+        }
+        .image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Заполняет всю область, сохраняя пропорции */
+            transform: translate(-50%, -50%);
+        }
+        .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 200px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        .content {
+            padding: 0; /* Убрать отступы */
+            text-align: center;
+            background-color: white; /* Цвет фона для текста */
+            margin-bottom: 200px;
+        }
+        .description {
+	    font-family: 'Roboto', sans-serif;
+            font-size: 40px; /* Размер шрифта */
+            font-weight: 350; /* Тонкий шрифт */
+            color: #555; /* Более светлый цвет текста */
+            margin: 0 100px; /* Убрать отступы сверху и снизу */
+            line-height: 1.5; /* Междустрочный интервал для большей читабельности */
+            letter-spacing: 0.40px; /* Пробел между буквами для стиля */
+            margin-top: -150px; /* Негативный отступ сверху для поднятия текста ближе к картинке */
+        }
+        .image-container {
+            width: 100%; /* Ширина контейнера */
+            height: auto; /* Высота по содержимому */
+            text-align: center; /* Центрирование содержимого */
+            margin: 200px 0; /* Увеличенный отступ сверху и снизу для разделительной линии */
+        }
+        .image-cropped {
+            width: auto; /* Уменьшенная ширина изображения */
+            height: auto; /* Автоматическая высота для сохранения пропорций */
+            max-height: 70px; /* Максимальная высота изображения */
+            object-fit: cover; /* Заполнение области, сохраняя пропорции */
+            margin: 0 auto; /* Центрирование изображения */
+            display: block; /* Блочный элемент для правильного центрирования */
+        }
+        .product-container {
+            margin-top: 100px; /* Увеличенный отступ сверху */
+            display: flex;
+            flex-wrap: wrap; /* Карточки переходят на новую строку после трех */
+            justify-content: space-between; /* Разделение карточек с одинаковыми отступами */
+            gap: 20px; /* Расстояние между карточками */
+            margin: 0 50px;
+            margin-bottom: 200px;
+        }
+
+       .product-card {
+            background-color: #fff;
+            overflow: hidden;
+            width: calc(33.333% - 20px); /* Ширина карточек: три в ряд с учетом отступов */
+            text-align: center;
+            transition: transform 0.3s;
+            max-width: 300px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        image-wrapper {
+    position: relative;
+    width: 100%;
+height: auto;
+    overflow: hidden;
+}
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+        .product-image.next {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        .image-wrapper:hover .product-image.next {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 20px; /* Размер шрифта */
+            font-weight: 400; /* Тонкий шрифт */
+            color: #808080; /* Более светлый цвет текста */
+        }
+
+        .product-price {
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-family: 'Roboto', sans-serif;
+            color: #555;
+        }
+        .info-block {
+            display: flex; /* Используем Flexbox для расположения текста и изображения */
+            justify-content: space-between; /* Разделяем пространство между элементами */
+            align-items: center; /* Вертикальное центрирование */
+            background-color: #f0f0f0; /* Серый фон блока */
+            width: 100%; /* Ширина блока на весь экран */
+            height: 500px; /* Высота блока, можете настроить по необходимости */
+            position: relative; /* Для позиционирования изображения */
+        }
+
+        .text-left {
+            flex: 1; /* Занимает доступное пространство слева */
+            color: black; /* Цвет текста черный */
+            font-family: 'Roboto', sans-serif; /* Шрифт */
+            font-size: 20px; /* Размер шрифта */
+            font-weight: 350; /* Тонкий шрифт */
+            padding: 150px; /* Отступы внутри текстового блока */
+        }
+
+        .image-right {
+            flex: 1; /* Занимает доступное пространство справа */
+            text-align: right; /* Выравнивание изображения вправо */
+        }
+
+        .info-image {       
+            width: 100%; /* Ширина на весь блок */
+            height: 100%; /* Высота на весь блок */
+            object-fit: cover; /* Обеспечивает сохранение пропорций при заполнении области */
+            z-index: -1; /* Помещает изображение за текстом */
+        }
+        .ps-block {
+            text-align: center; /* Центрирование текста внутри блока */
+            padding: 150px 20px; /* Отступы сверху и снизу */
+            background-color: #fff; /* Цвет фона блока */
+        }
+
+        .ps-title {
+            font-size: 36px; /* Размер заголовка */
+            font-weight: bold; /* Жирный шрифт */
+            margin-bottom: 40px; /* Отступ снизу */
+        }
+
+        .ps-container {
+            display: flex; /* Используем Flexbox для расположения картинок */
+            justify-content: space-around; /* Разделяем пространство между элементами */
+            flex-wrap: wrap; /* Позволяем обертывание на маленьких экранах */
+        }
+
+        .p-item {
+  
+            max-width: 300px; /* Ограничиваем максимальную ширину каждого элемента */
+            margin: 0 10px; /* Отступы между элементами */
+            text-align: center; /* Центрирование текста внутри элемента */
+        }
+
+        .p-image {
+            width: 30%; /* Ширина изображения на весь блок */
+            height: auto; /* Автоматическая высота для сохранения пропорций */
+        }
+
+        .p-name {
+  
+            color: black; /* Цвет текста черный */
+            font-family: 'Roboto', sans-serif; /* Шрифт */
+            font-size: 20px; /* Размер шрифта */
+            font-weight: 350; /* Тонкий шрифт */
+            margin-top: 15px; /* Отступ сверху */
+        }
+
+        .p-description {
+            color: black; /* Цвет текста черный */
+            font-family: 'Roboto', sans-serif; /* Шрифт */
+            font-size: 16px; /* Размер шрифта */
+            font-weight: 350; /* Тонкий шрифт */
+            margin-top: 10px; /* Отступ сверху */
+        }
+        .contact-block {
+            margin-top: 200px; /* Отступ сверху для разделения от предыдущего блока */
+            margin-bottom: 40px; /* Отступ снизу, если нужно */
+            text-align: center; /* Центрирование текста */
+            clear: both;
+        }
+
+        .contact-title {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 350;
+            font-weight: bold; /* Жирный шрифт для заголовка */
+            font-size: 40px; /* Размер шрифта, можно настроить */
+        }
+
+        .contact-description {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 350;
+            font-size: 25px;
+            margin-top: 40px; /* Отступ сверху для описания */
+        }
+
+        .contact-phone, 
+        .contact-email {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 350;
+            margin-top: 100px; /* Отступ сверху для номера телефона */
+        }
+
+        .contact-email {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 350;
+            margin-top: 10px; /* Отступ сверху для email */
+        }
+
+        .contact-location {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 350;
+            margin-top: 40px; /* Отступ сверху для расположения */
+}
+
+
+    </style>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const productItems = document.querySelectorAll('.product-card');
+
+    function scrollToContactBlock() {
+        const contactBlock = document.querySelector('.contact-block');
+        if (contactBlock) {
+            contactBlock.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    productItems.forEach(item => {
+        item.addEventListener('click', scrollToContactBlock);
+    });
+});
+
+    </script>
+</head>
+<body>
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1545335924-efc544e085e6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Example Image" class="image">
+        <div class="text">JEHLIČÍ.</div>
+    </div>
+    <div class="image-container">
+        <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTUfnMq_JjvLlmuYwxCyL9lIYcT3OfIkidtvfbTsK8pUPQC9WOn" alt="Image" class="image-cropped">
+    </div>
+    <div class="content">
+        <p class="description">Naše hlavní koncepce je spojení útulnosti a tepla přírodního dřeva s funkcí svítidla.</p>
+    </div>
+     <div class="product-container">
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2022/11/12handmade-wood-ceiling-light-nora-ash-cheiropoi%CC%81ito-xy%CC%81lino-fotistiko-orofi%CC%81s-nora-ash-1116x747.jpg" alt="Product Image 1" class="product-image">
+                <img src="https://www.woodulight.com/wp-content/uploads/2022/11/nora-ash-bedroom-cut4-1116x761.jpg" alt="Product Image 2" class="product-image next">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Závěsné svítidlo „Sklenice“</h3>
+                <p class="product-price">3 900.00 Kč</p>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/03/28-handmade-wooden-christmas-decoration-christmas-trees-cheiropoiita-xylina-christoygenniatika-diakosmitika-christmas-trees--1116x725.jpg" alt="Product Image 3" class="product-image">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/03/73-handmade-wooden-christmas-decoration-christmas-trees-cheiropoiita-xylina-christoygenniatika-diakosmitika-christmas-trees--1116x747.jpg" alt="Product Image 4" class="product-image next">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Vánoční stromečky</h3>
+                <p class="product-price">2 000.00 Kč</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2019/03/Wooden-Tea-light-candle-holder-set-2-pieces-made-of-spruce-paint-with-marbel-technique25-1116x648.jpg" alt="Product Image 5" class="product-image">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Svícen „Lesní světlo“</h3>
+                <p class="product-price">790.00 Kč</p>
+            </div>
+        </div>
+ 	<div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/09/astrid-bedroom-smaller-cut-1299x1536.jpg" alt="Product Image 6" class="product-image">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/09/12handmade-wood-ceiling-lamp-for-kids-astrid-turquoise-dark-cheiropoiito-xylino-fotistiko-orofis-gia-paidia-astrid-turquoise-dark-1116x747.jpg" alt="Product Image 7" class="product-image next">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Závěsné svítidlo „Klobouk“</h3>
+                <p class="product-price">3 900.00 Kč</p>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2020/06/34-Handmade-wooden-ceiling-lamp-X-lamp-maple-%CE%A7%CE%B5%CE%B9%CF%81%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%84%CE%BF-%CE%BE%CF%8D%CE%BB%CE%B9%CE%BD%CE%BF-%CF%86%CF%89%CF%84%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CF%8C-%CE%BF%CF%81%CE%BF%CF%86%CE%AE%CF%82-X-lamp-maple--1116x857.jpg" alt="Product Image 8" class="product-image">
+                <img src="https://www.woodulight.com/wp-content/uploads/2020/06/12-Handmade-wooden-ceiling-lamp-X-lamp-maple-%CE%A7%CE%B5%CE%B9%CF%81%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%84%CE%BF-%CE%BE%CF%8D%CE%BB%CE%B9%CE%BD%CE%BF-%CF%86%CF%89%CF%84%CE%B9%CF%83%CF%84%CE%B9%CE%BA%CF%8C-%CE%BF%CF%81%CE%BF%CF%86%CE%AE%CF%82-X-lamp-maple-.jpg" alt="Product Image 9" class="product-image next">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Závěsné svítidlo „Úl“</h3>
+                <p class="product-price">3 900.00 Kč</p>
+            </div>
+        </div>
+      <div class="product-card">
+            <div class="image-wrapper">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/05/20handmade-wood-table-lamp-barel-walnut-eu-cheiropoiito-xylino-epitrapezio-fotistiko-barel-walnut-eu-1116x775.jpg" alt="Product Image 10" class="product-image">
+                <img src="https://www.woodulight.com/wp-content/uploads/2021/05/29handmade-wood-table-lamp-barel-walnut-eu-cheiropoiito-xylino-epitrapezio-fotistiko-barel-walnut-eu-1116x736.jpg" alt="Product Image 11" class="product-image next">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">Stolní lampa „Úl“</h3>
+                <p class="product-price">3 900.00 Kč</p>
+            </div>
+        </div>
+    </div>
+    <div class="info-block">
+         <div class="text-left">
+                <h2>O projektu</h2>
+                <br>
+                <p><b>JEHLIČÍ.</b> — to je výroba autorských svítidel a dekorací z jehličnatých dřevin. Bylo založeno v roce 2024 designérkou Olgou Lomovou v Praze. Hlavní koncept spočívá v kombinaci útulnosti a tepla přírodního dřeva s funkcí svítidla. Dávno známé LED technologie umožňují realizaci této myšlenky a zajišťují její bezpečnost.</p>
+         </div>
+         <div class="image-right">
+             <img src="https://static.tildacdn.com/tild3435-3130-4231-b666-666165306431/22.jpg" alt="Image" class="info-image">
+         </div>
+     </div>
+     <div class="ps-block">
+    <h2 class="ps-title">Jsme hrdí na naše produkty</h2><br><br><br>
+    <div class="ps-container">
+        <div class="p-item">
+            <img src="https://static.tildacdn.info/lib/tildaicon/38356263-3235-4064-b636-313065343566/re_trees.svg" alt="Продукт 1" class="p-image">
+            <h3 class="p-name"><b>Materiály</b></h3>
+            <p class="p-description">Pro naše lampy a doplňky používáme přírodní borovicové hranoly</p>
+        </div>
+        <div class="p-item">
+            <img src="https://static.tildacdn.info/lib/tildaicon/62633939-6537-4966-b032-383232616134/cowork_lamp.svg" alt="Продукт 2" class="p-image">
+            <h3 class="p-name"><b>Design</b></h3>
+            <p class="p-description">Navrhujeme stylový a minimalistický design pro domov</p>
+        </div>
+        <div class="p-item">
+            <img src="https://static.tildacdn.info/tild6435-3339-4431-b233-333838623164/8yo_hand.svg" alt="Продукт 3" class="p-image">
+            <h3 class="p-name"><b>Kvalita</b></h3>
+            <p class="p-description">Všechny naše produkty jsou vyrobeny ručně a s pozorností a láskou</p>
+        </div>
+	<div class="contact-block">
+           <h2 class="contact-title">Kontakty</h2>
+           <p class="contact-description">Chceme se spřátelit s našimi klienty, a proto rádi odpovíme na vaše otázky!</p>
+           <p class="contact-phone"><b>Phone:</b> +420 773 731 340</p>
+           <p class="contact-email"><b>Email:</b> avomol957@gmail.com</p>
+           <p class="contact-location">Nacházíme se v centru města. Nejbližší stanice metra je Můstek.</p>
+       </div>
+
+    </div>
+</div>
+
+</body>
+</html>

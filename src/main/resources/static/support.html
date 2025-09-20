@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Panel</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+<!-- Support Page -->
+<div class="left-panel" id="subscriptions">
+    <h3>Active Subscriptions</h3>
+</div>
+<div class="right-panel">
+    <h3>Chat</h3>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chat-input">
+        <textarea id="chat-input" placeholder="Type a message..." disabled></textarea>
+        <button id="send-button" disabled>Send</button>
+    </div>
+    <button id="close-chat" disabled>Close Chat</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs/lib/stomp.min.js"></script>
+<script src="/script.js"></script>
+</body>
+</html>
